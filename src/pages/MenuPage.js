@@ -1,10 +1,9 @@
-const { expect, step } = require('@playwright/test');
+const { expect, test } = require('@playwright/test');
 import { BasePage } from './BasePage';
 
 export class MenuPage extends BasePage {
   constructor(page) {
     super(page);
-    this.page = page;
     this.cartLink = page.getByLabel('Cart page');
     this.totalCheckout = page.getByTestId('checkout');
     this.promoMessage = page.getByText(
@@ -27,43 +26,44 @@ export class MenuPage extends BasePage {
   }
 
   async clickCoffeeCup(coffeeName) {
-    await step(`Click ${coffeeName} cup`, async () => {
+    await test.step(`Click ${coffeeName} cup`, async () => {
       await this.coffeeCupLocator(coffeeName).click();
     });
   }
 
   async clickCartLink() {
-    await step(`Click 'Cart' link`, async () => {
+    await test.step(`Click 'Cart' link`, async () => {
       await this.cartLink.click();
     });
   }
 
   async clickYesPromoButton() {
-    await step(`Click 'Yes' promo button`, async () => {
+    await test.step(`Click 'Yes' promo button`, async () => {
       await this.yesPromoButton.click();
     });
   }
 
   async clickNoPromoButton() {
-    await step(`Click 'No' promo button`, async () => {
+    await test.step(`Click 'No' promo button`, async () => {
       await this.noPromoButton.click();
     });
   }
 
   async assertTotalCheckoutContainsValue(value) {
-    await step(`Assert Total checkout has value: ${value}`, async () => {
+    await test.step(`Assert Total checkout has value: ${value}`, async () => {
       await expect(this.totalCheckout).toContainText(value);
     });
   }
 
   async assertCoffeeCupCostHasValue(coffee, value) {
-    await step(`Assert ${coffee} cup cost has value: ${value}`, async () => {
+    await test.step(`
+        Assert ${coffee} cup cost has value: ${value}`, async () => {
       await expect(this.coffeeCupCostLocator(coffee)).toContainText(value);
     });
   }
 
   async assertPromoMessageIsVisible() {
-    await step(`Click 'No' promo button`, async () => {
+    await test.step(`Click 'No' promo button`, async () => {
       await expect(this.promoMessage).toBeVisible();
     });
   }
